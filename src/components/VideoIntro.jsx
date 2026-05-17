@@ -47,24 +47,24 @@ export default function VideoIntro() {
           <div className="absolute inset-0 border border-legal-gold/10 group-hover:border-legal-gold/40 transition-colors duration-500 pointer-events-none" />
 
           {/* Play Button Widget */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 z-10">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 sm:gap-4 z-10">
             <motion.div
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
-              className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-legal-black/70 backdrop-blur-sm border-2 border-legal-gold text-legal-gold flex items-center justify-center transition-all duration-300 group-hover:bg-legal-gold group-hover:text-legal-black shadow-luxury-gold relative"
+              className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full bg-legal-black/70 backdrop-blur-sm border-2 border-legal-gold text-legal-gold flex items-center justify-center transition-all duration-300 group-hover:bg-legal-gold group-hover:text-legal-black shadow-luxury-gold relative"
             >
               {/* Outer pulsing gold waves */}
               <span className="absolute inset-0 rounded-full border border-legal-gold/30 animate-ping group-hover:animate-none" />
-              <Play className="w-8 h-8 md:w-10 md:h-10 fill-current ml-1" />
+              <Play className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 fill-current ml-1" />
             </motion.div>
             
-            <span className="text-[10px] md:text-xs uppercase tracking-[0.3em] text-white/80 font-sans font-bold group-hover:text-legal-gold transition-colors">
+            <span className="text-[9px] sm:text-[10px] md:text-xs uppercase tracking-[0.3em] text-white/80 font-sans font-bold group-hover:text-legal-gold transition-colors">
               Play Presentation Video
             </span>
           </div>
 
-          {/* Bottom Branding Tag */}
-          <div className="absolute bottom-6 left-6 md:bottom-8 md:left-8 z-10 flex items-center gap-3">
+          {/* Bottom Branding Tag (Hidden on mobile screens to prevent overlap) */}
+          <div className="absolute bottom-6 left-6 md:bottom-8 md:left-8 z-10 hidden sm:flex items-center gap-3">
             <Award className="w-6 h-6 text-legal-gold" />
             <div className="flex flex-col">
               <span className="text-xs font-serif text-white font-semibold">DAKSHIN CHAMBERS MOCKUP</span>
@@ -104,20 +104,20 @@ export default function VideoIntro() {
                 <X className="w-5 h-5" />
               </button>
 
-              {/* Realistic dummy presentation video loop */}
+              {/* Professional presentation video loop */}
               <iframe
                 className="w-full h-full border-0"
-                src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&controls=1&loop=1&playlist=dQw4w9WgXcQ"
-                title="Chambers Briefing Video"
+                src="https://www.youtube.com/embed/Jm3XjUa_Wb0?autoplay=1&mute=1&controls=1&loop=1&playlist=Jm3XjUa_Wb0"
+                title="Advocacy and Court Craft Briefing"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
               />
 
               {/* Mockup presentation overlay indicators */}
               <div className="absolute bottom-4 left-4 z-10 bg-legal-black/75 border border-white/5 p-3 rounded pointer-events-none hidden sm:flex items-center gap-3">
-                <div className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
+                <div className="w-2.5 h-2.5 rounded-full bg-legal-gold animate-pulse" />
                 <span className="text-[10px] font-sans tracking-widest text-white/80 uppercase font-semibold">
-                  Chambers Presentation Demo • Playing Mock Stream
+                  Advocacy & Court Craft • Hon'ble Justice N. Anand Venkatesh
                 </span>
               </div>
             </motion.div>
