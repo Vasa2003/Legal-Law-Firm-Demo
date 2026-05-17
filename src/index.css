@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    background-color: #070708;
+    color: #F8F9FA;
+    font-family: 'Outfit', 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: 0.02em;
+  }
+
+  /* Custom Premium Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #070708;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #232225;
+    border-radius: 4px;
+    border: 2px solid #070708;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C5A880;
+  }
+}
+
+@layer utilities {
+  /* Luxury gold gradient typography */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #C5A880 75%, #9E8056 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Dynamic gold metallic gradient background */
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, #9E8056 0%, #C5A880 30%, #F2E3C6 50%, #C5A880 70%, #9E8056 100%);
+    background-size: 200% auto;
+  }
+
+  /* Soft luxury dark gradient */
+  .bg-dark-gradient {
+    background: linear-gradient(180deg, #0F0F11 0%, #070708 100%);
+  }
+
+  /* Premium Glassmorphism Card Style */
+  .glass-panel {
+    background: rgba(22, 22, 26, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(197, 168, 128, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .glass-panel-hover {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-panel-hover:hover {
+    background: rgba(22, 22, 26, 0.65);
+    border-color: rgba(197, 168, 128, 0.25);
+    box-shadow: 0 12px 40px 0 rgba(197, 168, 128, 0.08);
+    transform: translateY(-4px);
+  }
+
+  /* Elegant Gold-underlined heading effect */
+  .heading-gold-underline::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #C5A880, transparent);
+    margin: 12px auto 0;
+  }
+
+  .heading-gold-underline-left::after {
+    content: '';
+    display: block;
+    width: 65px;
+    height: 2px;
+    background: linear-gradient(90deg, #C5A880, transparent);
+    margin: 12px 0 0;
+  }
+
+  /* Premium Shimmer Animations for golden borders */
+  .gold-shimmer-border {
+    position: relative;
+    border-radius: inherit;
+  }
+
+  .gold-shimmer-border::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(90deg, rgba(197,168,128,0.1) 0%, rgba(197,168,128,0.4) 50%, rgba(197,168,128,0.1) 100%);
+    background-size: 200% auto;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: gold-shimmer 4s infinite linear;
+  }
+
+  /* Custom Glow Sphere */
+  .glow-blur {
+    filter: blur(120px);
+    pointer-events: none;
+  }
+}
+
+/* Base custom interactive cursor overlay */
+.interactive-cursor {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(197, 168, 128, 0.04) 0%, transparent 70%);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease;
+  mix-blend-mode: screen;
+}
+
+@keyframes gold-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: -200% 50%; }
+}
